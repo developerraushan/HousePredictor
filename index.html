@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muzaffarpur Real Estate AI Estimator | ONNX Runtime</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- ONNX Runtime Web CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+</head>
+<body class="bg-white text-slate-800 min-h-screen flex flex-col items-center justify-center p-4">
+
+  <div class="max-w-lg w-full bg-slate-50 rounded-2xl p-6 shadow-xl border border-slate-200">
+    <div class="flex items-center justify-center gap-2 mb-1">
+      <span class="text-2xl">🏡</span>
+      <h1 class="text-2xl font-bold text-indigo-600">Muzaffarpur Real Estate AI</h1>
+    </div>
+    <p class="text-slate-500 text-sm text-center mb-6">In-browser PyTorch neural net for estimating property valuations across Muzaffarpur, Bihar.</p>
+
+    <form id="estimator-form" class="space-y-4">
+      <!-- Locality Dropdown -->
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Locality / Area</label>
+        <select id="locality" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-700 font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+          <option value="Club_Road">Club Road / Base Area</option>
+          <option value="Kalyani">Kalyani</option>
+          <option value="Kanhauli">Kanhauli</option>
+          <option value="Mithanpura" selected>Mithanpura</option>
+          <option value="Motijheel">Motijheel</option>
+          <option value="Sabhapur">Sabhapur</option>
+          <option value="Sherpur">Sherpur</option>
+        </select>
+      </div>
+
+      <!-- House Size (SqFt) -->
+      <div>
+        <div class="flex justify-between items-center mb-1">
+          <label class="text-xs font-bold uppercase text-slate-500">House Size (SqFt)</label>
+          <span id="sqft-val" class="text-sm font-semibold text-indigo-600">2,000 SqFt</span>
+        </div>
+        <input type="range" id="sqft" min="400" max="8000" step="50" value="2000" class="w-full accent-indigo-600 cursor-pointer">
+      </div>
+
+      <!-- Bedrooms & Floors Grid -->
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Bedrooms -->
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Bedrooms</label>
+          <select id="bedrooms" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-700 font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+            <option value="1">1 BHK</option>
+            <option value="2" selected>2 BHK</option>
+            <option value="3">3 BHK</option>
+            <option value="4">4 BHK</option>
+            <option value="5">5 BHK</option>
+            <option value="6">6 BHK</option>
+          </select>
+        </div>
+
+        <!-- Floors -->
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Floors</label>
+          <select id="floors" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-700 font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+            <option value="1" selected>1 Floor</option>
+            <option value="2">2 Floors</option>
+            <option value="3">3 Floors</option>
+            <option value="4">4 Floors</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Main Road Access -->
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Main Road Facing?</label>
+        <select id="road_side" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-700 font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+          <option value="1">Yes (Facing Main Road)</option>
+          <option value="0" selected>No (Interior Lane)</option>
+        </select>
+      </div>
+
+      <button type="button" id="predict-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition shadow-md mt-2">
+        Estimate Valuation
+      </button>
+    </form>
+
+    <!-- Output Valuation Display -->
+    <div class="bg-white rounded-xl p-5 text-center border border-slate-200 shadow-sm mt-6">
+      <div class="text-xs uppercase font-bold text-slate-400 tracking-wider mb-1">Estimated Valuation</div>
+      <div id="price-output" class="text-4xl font-extrabold text-indigo-600">₹ --</div>
+      <div id="price-sub" class="text-xs text-slate-500 mt-1">Adjust property parameters and click estimate</div>
+    </div>
+  </div>
+
+  <!-- Custom Logic Script -->
+  <script src="logic.js"></script>
+</body>
+</html>
